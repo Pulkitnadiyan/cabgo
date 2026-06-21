@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+    @apply bg-slate-950 text-slate-50 min-h-screen overflow-x-hidden antialiased;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(59, 102, 255, 0.08) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(38, 68, 235, 0.05) 0px, transparent 50%);
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 shadow-2xl;
+  }
+  
+  .glass-input {
+    @apply bg-slate-950/40 border border-slate-800/80 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 rounded-xl transition-all duration-300 outline-none text-slate-100;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-400 via-indigo-400 to-purple-400;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 3s infinite ease-in-out;
+  }
+
+  .btn-gradient {
+    @apply bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-medium shadow-lg hover:shadow-brand-500/25 transition-all duration-300 transform active:scale-95;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.3;
+    filter: drop-shadow(0 0 15px rgba(59, 102, 255, 0.2));
+  }
+  50% {
+    opacity: 0.6;
+    filter: drop-shadow(0 0 30px rgba(59, 102, 255, 0.4));
+  }
+}
